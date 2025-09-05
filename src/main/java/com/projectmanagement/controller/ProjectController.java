@@ -22,7 +22,7 @@ public class ProjectController{
     @Autowired
     private UserService userService;
 
-    @GetMapping("/{projectId")
+    @GetMapping("/{projectId}")
     public ResponseEntity<Project> getProjects(
             @RequestParam(required = false) String category,
             @RequestParam(required = false) String tag,
@@ -32,8 +32,8 @@ public class ProjectController{
         Project projects = userService.getProjectByTeam(user, category, tag);
         return new ResponseEntity<>(projects, HttpStatus.OK);
     }
-
-    @GetMapping("/{projectId}")
+//This is provided by biswajit to resolve ambiguous problem.
+    @GetMapping("/allProject/{projectId}")
     public ResponseEntity<Project> getProjectsById(
             @PathVariable Long projectId,
             @RequestHeader("Authorization") String jwt
