@@ -15,7 +15,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
-    private String fullname;
+    private String fullName;
     private String email;
     private  String password;
 
