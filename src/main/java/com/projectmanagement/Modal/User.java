@@ -17,15 +17,19 @@ public class User {
 
     private String fullName;
     private String email;
-    private  String password;
+    private String password;
 
     @JsonIgnore
     @OneToMany//(mappedBy = "assignee",cascade = CascadeType.ALL)
-    private List<Issue> assignedIssue= new ArrayList<>();
+    private List<Issue> assignedIssue = new ArrayList<>();
 
     private int projectSize;
 
     public static User findByEmail(String email) {
         return null;
+    }
+
+    public String getFullname() {
+        return "";
     }
 }

@@ -18,7 +18,7 @@ public interface ProjectRepository extends JpaRepository<Project,Long> {
     @Query("SELECT p From Project p join p.team t where t=:User")
     List<Project>findProjectByTeam(@Param("user")User user);
 
-    List<Project>findByTeamContainingOrOwner(User owner);
+   // List<Project>findByTeamContainingOrOwner(User owner);
 
 
 }
