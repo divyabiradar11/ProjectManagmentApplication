@@ -21,4 +21,7 @@ public class Invitation {
     private  String token;
     private String email;
     private Long project;
+
+    public void setProjectId(Long projectId) {
+    }
 }

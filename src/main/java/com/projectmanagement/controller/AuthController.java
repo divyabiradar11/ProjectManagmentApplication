@@ -43,7 +43,7 @@ public class AuthController {
         User createdUser = new User();
         createdUser.setPassword(passwordEncoder.encode(user.getPassword()));
         createdUser.setEmail(user.getEmail());
-        createdUser.setFullname(user.getFullname());
+        createdUser.setFullName(user.getFullname());
 
         User savedUser = userRepository.save(createdUser);
 

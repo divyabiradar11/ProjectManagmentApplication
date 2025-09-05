@@ -50,13 +50,18 @@ public class ProjectServiceImpl implements ProjectService{
     public List<Project> getProjectByTeam(User user, String category, String tag) throws Exception {
         return List.of();
     }
+//
+//    @Override
+//    public List<Project> getProjectByTeam(User user, String category, String tag) throws Exception {
+//        return List.of();
+//    }
 
     @Override
     public Project getProjectById(Long projectId) throws Exception {
         return null;
     }
 
-    @Override
+   // @Override
     public void deleteProject(Long projectId, Long userId) throws Exception {
 
     }
@@ -83,7 +88,10 @@ public class ProjectServiceImpl implements ProjectService{
 
     @Override
     public List<Project> searchProject(String keyword, User user) throws Exception {
-        return List.of();
+
+        return projectRepository.findByNameContainingAndTeamContains(keyword, user);
     }
+
+
 
 }

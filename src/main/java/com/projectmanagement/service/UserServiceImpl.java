@@ -1,5 +1,6 @@
 package com.projectmanagement.service;
 
+import com.projectmanagement.Modal.Project;
 import com.projectmanagement.config.JwtProvider;
 import com.projectmanagement.Modal.User;
 import com.projectmanagement.repository.UserRepository;
@@ -46,5 +47,10 @@ public class UserServiceImpl implements UserService{
 
         return userRepository.save(user);
 
+    }
+
+    @Override
+    public Project getProjectByTeam(User user, String category, String tag) {
+        return null;
     }
 }
