@@ -18,22 +18,21 @@ public class EmailServiceImpl implements EmailService {
 
     @Override
     public void sendEmailWithToken(String userEmail, String link) throws MessagingException {
-        MimeMessage mimeMessage=javaMailSender.createMimeMessage();
-        MimeMessageHelper helper=new MimeMessageHelper(mimeMessage,"utf-8");
+        jakarta.mail.internet.MimeMessage mimeMessage = javaMailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, "utf-8");
 
-        String subject="join Project Team Invitation";
-        String text="Click the link to join the project team:"+link;
+        String subject = "Join Project Team Invitation";
+        String text = "<p>Click the link to join the project team:</p><a href=\"" + link + "\">Join Project</a>";
 
         helper.setSubject(subject);
-        helper.setText(text,true);
+        helper.setText(text, true); // true = send as HTML
         helper.setTo(userEmail);
+        helper.setFrom("your_email@domain.com"); // Optional but recommended
 
         try {
             javaMailSender.send(mimeMessage);
+        } catch (MailException e) {
+            throw new MailSendException("Failed to send email", e);
         }
-        catch(MailException e){
-            throw new MailSendException("Failed to send email");
-        }
-
     }
 }
