@@ -31,5 +31,11 @@ public class Issue {
     private List<Comment>comments=new ArrayList<>();
 
 
+    public void setAssignee(User user) {
+    }
 
-}
+    public User getAssignee() {
+        return null;
+    }
+
+    }
