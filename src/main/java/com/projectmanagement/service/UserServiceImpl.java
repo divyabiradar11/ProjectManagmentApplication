@@ -1,5 +1,6 @@
 package com.projectmanagement.service;
 
+import com.projectmanagement.Modal.Issue;
 import com.projectmanagement.Modal.Project;
 import com.projectmanagement.config.JwtProvider;
 import com.projectmanagement.Modal.User;

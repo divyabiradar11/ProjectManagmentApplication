@@ -18,10 +18,15 @@ public class Invitation {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
-    private  String token;
+    private String token;
     private String email;
     private Long project;
 
     public void setProjectId(Long projectId) {
     }
+
+    public Long getProjectId() {
+        return 0L;
+    }
 }
+

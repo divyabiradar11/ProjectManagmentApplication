@@ -1,11 +1,13 @@
 package com.projectmanagement.controller;
 
+import com.projectmanagement.Modal.Subscription;
 import com.projectmanagement.Modal.User;
 import com.projectmanagement.config.JwtProvider;
 import com.projectmanagement.repository.UserRepository;
 import com.projectmanagement.request.LoginRequest;
 import com.projectmanagement.response.AuthResponse;
 import com.projectmanagement.service.CustomeUserDetailsImpl;
+import com.projectmanagement.service.SubscriptionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,6 +34,9 @@ public class AuthController {
     @Autowired
     private CustomeUserDetailsImpl customeUserDetails;
 
+    @Autowired
+    private SubscriptionService subscriptionService;
+
     @PostMapping("/signup")
     public ResponseEntity<User> createUserHandler(@RequestBody User user) throws Exception {
         User isUserExist = User.findByEmail(user.getEmail());
@@ -46,6 +51,10 @@ public class AuthController {
         createdUser.setFullName(user.getFullname());
 
         User savedUser = userRepository.save(createdUser);
+
+        subscriptionService.createSubscription(savedUser);
+
+
 
         Authentication authentication=new UsernamePasswordAuthenticationToken(user.getEmail(),user.getPassword());
         SecurityContextHolder.getContext().setAuthentication(authentication);
