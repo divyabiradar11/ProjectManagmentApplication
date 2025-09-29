@@ -1,14 +1,18 @@
 package com.zosh.service;
 
+import java.io.File;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Optional;
 import java.util.UUID;
 
 import com.zosh.exception.ProjectException;
+import com.zosh.exception.UserNotFoundException;
+import com.zosh.file.FileService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +22,7 @@ import com.zosh.model.PasswordResetToken;
 import com.zosh.model.User;
 import com.zosh.repository.PasswordResetTokenRepository;
 import com.zosh.repository.UserRepository;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class UserServiceImplementation implements UserService {
@@ -29,6 +34,8 @@ public class UserServiceImplementation implements UserService {
 	private PasswordEncoder passwordEncoder;
 	@Autowired
 	private JavaMailSender javaMailSender;
+    @Autowired
+    private FileService fileService;
 
 //	@Autowired
 //	private ProjectService projectService;
@@ -127,5 +134,34 @@ public class UserServiceImplementation implements UserService {
 		cal.add(Calendar.MINUTE, 10);
 		return cal.getTime();
 	}
+    @Override
+    public String resetPassword(Long userId, String password) {
+        try {
+            User user= userRepository.findById(userId).orElseThrow(
+                    ()-> new UsernameNotFoundException("No user present with this this details please provide valid details.")
+            );
+            user.setPassword(passwordEncoder.encode(password));
+            userRepository.save(user);
+            return "Password reset successfully";
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 
+    @Override
+    public User uploadOrUpdateProfileImage(String jwt, MultipartFile file) throws Exception {
+        User user = findUserProfileByJwt(jwt);
+        if (user == null) {
+            throw new UserNotFoundException("User not found or unauthorized");
+        }
+
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("File cannot be empty");
+        }
+
+        String fileName = fileService.uploadFile(file, "profile_image");
+
+        user.setImage(fileName);
+        return userRepository.save(user);
+    }
 }

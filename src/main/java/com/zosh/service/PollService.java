@@ -15,4 +15,6 @@ public interface PollService {
     public List<PollResponseDTO> getAllActivePollsWithResults();
 
     public String castVote(VoteRequestDTO request);
+
+    public List<PollResponseDTO> getAllActivePollsWithResults(String key, Long userId);
 }

@@ -9,4 +9,6 @@ import java.util.List;
 @Repository
 public interface PollRepository extends JpaRepository<Poll,Long> {
     List<Poll> findByStatus(String active);
+
+    List<Poll> findByStatusAndCreatedById(String active, Long userId);
 }

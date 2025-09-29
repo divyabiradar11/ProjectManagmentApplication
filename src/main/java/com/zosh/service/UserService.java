@@ -3,6 +3,7 @@ package com.zosh.service;
 import com.zosh.exception.ProjectException;
 import com.zosh.exception.UserException;
 import com.zosh.model.User;
+import org.springframework.web.multipart.MultipartFile;
 
 public interface UserService {
 
@@ -23,4 +24,7 @@ public interface UserService {
 	void sendPasswordResetEmail(User user);
 
 //	void sendPasswordResetEmail(User user);
+
+    String resetPassword(Long userId,String password);
+    public User uploadOrUpdateProfileImage(String jwt, MultipartFile file) throws Exception;
 }
