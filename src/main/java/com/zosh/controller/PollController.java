@@ -3,6 +3,7 @@ package com.zosh.controller;
 import com.zosh.exception.ProjectException;
 import com.zosh.exception.UserException;
 import com.zosh.model.Poll;
+import com.zosh.model.User;
 import com.zosh.request.CreatePollRequest;
 import com.zosh.request.VoteRequestDTO;
 import com.zosh.response.PollResponseDTO;
@@ -58,8 +59,10 @@ public class PollController {
 
     // ================= Cast Vote =================
     @PostMapping("/vote")
-    public ResponseEntity<String> castVote(@RequestBody VoteRequestDTO request) {
-        String message = pollService.castVote(request);
+    public ResponseEntity<String> castVote(@RequestBody VoteRequestDTO request,
+                                           @RequestHeader("Authorization") String jwt) throws ProjectException, UserException {
+        User user=userService.findUserProfileByJwt(jwt);
+        String message = pollService.castVote(request,user);
         return ResponseEntity.ok(message);
     }
 }

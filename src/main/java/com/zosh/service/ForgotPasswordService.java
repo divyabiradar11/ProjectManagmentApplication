@@ -97,9 +97,9 @@ public class ForgotPasswordService {
 
     // Step 3: Change Password after OTP is validated
     public void changePassword(String email, String newPassword) {
-        if (!otpStorage.containsKey(email)) {
-            throw new RuntimeException("OTP verification required before changing password.");
-        }
+//        if (!otpStorage.containsKey(email)) {
+//            throw new RuntimeException("OTP verification required before changing password.");
+//        }
 
         User user = userRepository.findByEmailId(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));

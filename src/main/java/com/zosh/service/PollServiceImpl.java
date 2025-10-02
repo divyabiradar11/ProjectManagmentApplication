@@ -163,7 +163,10 @@ public class PollServiceImpl implements PollService {
                         poll.getQuestion(),
                         poll.isGlobal(),
                         poll.getStatus(),
-                        optionResponses
+                        optionResponses,
+                        null,
+                        poll.getCreatedAt(),
+                        poll.getExpiryDate()
                 ));
             }
 
@@ -178,11 +181,11 @@ public class PollServiceImpl implements PollService {
 
     @Transactional
     @Override
-    public String castVote(VoteRequestDTO request) {
+    public String castVote(VoteRequestDTO request,User user) {
         try {
             // ===== Validate user =====
-            User user = userRepository.findById(request.getUserId())
-                    .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+//            User user = userRepository.findById(request.getUserId())
+//                    .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
             // ===== Validate poll =====
             Poll poll = pollRepository.findById(request.getPollId())
@@ -265,13 +268,17 @@ public class PollServiceImpl implements PollService {
                             percentage
                     ));
                 }
-
+          User user=userRepository.findById(poll.getCreatedById()).orElse(null);
                 responseList.add(new PollResponseDTO(
                         poll.getId(),
                         poll.getQuestion(),
                         poll.isGlobal(),
                         poll.getStatus(),
-                        optionResponses
+                        optionResponses,
+                        user.getFullName(),
+                        poll.getCreatedAt(),
+                        poll.getExpiryDate()
+
                 ));
             }
 

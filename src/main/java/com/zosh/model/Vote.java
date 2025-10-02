@@ -1,5 +1,6 @@
 package com.zosh.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,6 +17,7 @@ public class Vote {
     private Long id;
 
     @ManyToOne
+    @JsonIgnore
     private PollOption option; // User selects an option
 
     @ManyToOne

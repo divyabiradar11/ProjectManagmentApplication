@@ -27,4 +27,6 @@ public interface UserService {
 
     String resetPassword(Long userId,String password);
     public User uploadOrUpdateProfileImage(String jwt, MultipartFile file) throws Exception;
+
+    public User updateUser(User updateUser,User userRequest);
 }

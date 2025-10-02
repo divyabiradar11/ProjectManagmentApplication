@@ -31,34 +31,37 @@ public class ProjectServiceImpl implements ProjectService {
 	 @Autowired 
 	 private UserService userService;
 
-	@Override
-	public Project createProject(Project project,Long id) throws UserException  {
-		User user = userService.findUserById(id);
-		Project createdProject=new Project();
+    @Override
+    public Project createProject(Project project, Long userId) throws UserException {
+        User user = userService.findUserById(userId);
 
-			createdProject.setOwner(user);
-			createdProject.setTags(project.getTags());
-			createdProject.setName(project.getName());
-			createdProject.setCategory(project.getCategory());
-			createdProject.setDescription(project.getDescription());
-			createdProject.getTeam().add(user);
+        Project createdProject = new Project();
+        createdProject.setOwner(user);
+        createdProject.setTags(project.getTags());
+        createdProject.setName(project.getName());
+        createdProject.setCategory(project.getCategory());
+        createdProject.setDescription(project.getDescription());
 
-			System.out.println(createdProject);
-			Project savedProject=projectRepository.save(createdProject);
+        // Add owner to team (if not already added)
+        if (!createdProject.getTeam().contains(user)) {
+            createdProject.getTeam().add(user);
+        }
 
-			savedProject.getTeam().add(user);
+        // Save project
+        Project savedProject = projectRepository.save(createdProject);
 
-			Chat chat = new Chat();
-			chat.setProject(savedProject);
-			Chat projectChat = chatService.createChat(chat);
-			savedProject.setChat(projectChat);
+        // Create and set chat
+        Chat chat = new Chat();
+        chat.setProject(savedProject);
+        Chat projectChat = chatService.createChat(chat);
+        savedProject.setChat(projectChat);
+
+        return savedProject;
+    }
 
 
 
-		return savedProject;
-	}
-
-	@Override
+    @Override
 	public List<Project> getProjectsByTeam(User user,String category,String tag) throws ProjectException {
 		List<Project> projects= projectRepository.findByTeamContainingOrOwner(user,user);
 

@@ -164,4 +164,39 @@ public class UserServiceImplementation implements UserService {
         user.setImage(fileName);
         return userRepository.save(user);
     }
+
+    @Override
+    public User updateUser(User updateUser, User userRequest) {
+        if (updateUser == null) {
+            throw new UserNotFoundException("User is not present with these details.");
+        }
+
+        boolean updated = false;
+
+        // Update email if provided
+        if (userRequest.getEmail() != null && !userRequest.getEmail().isEmpty()) {
+            // Check if email is already used by another user
+            userRepository.findByEmailId(userRequest.getEmail()).ifPresent(existingUser -> {
+                if (!existingUser.getId().equals(updateUser.getId())) {
+                    throw new UsernameNotFoundException("User is present with same EmailId");
+                }
+            });
+            updateUser.setEmail(userRequest.getEmail());
+            updated = true;
+        }
+
+        // Update full name if provided
+        if (userRequest.getFullName() != null && !userRequest.getFullName().isEmpty()) {
+            updateUser.setFullName(userRequest.getFullName());
+            updated = true;
+        }
+
+        // Save only if there was an update
+        if (updated) {
+            return userRepository.save(updateUser);
+        }
+
+        return updateUser; // no changes, return as is
+    }
+
 }

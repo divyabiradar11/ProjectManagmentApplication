@@ -120,4 +120,11 @@ public class UserController {
                     .body("Failed to fetch image: " + e.getMessage());
         }
     }
+
+    @PostMapping("/api/users/updateUserDetails")
+    public ResponseEntity<?> updateUserDetails(@RequestHeader("Authorization") String jwt,@RequestBody User requestDetails) throws ProjectException, UserException {
+       User user= userService.findUserProfileByJwt(jwt);
+       User updatedUser=userService.updateUser(user,requestDetails);
+       return ResponseEntity.ok(updatedUser);
+    }
 }

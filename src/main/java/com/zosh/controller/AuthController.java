@@ -4,6 +4,7 @@ package com.zosh.controller;
 import com.zosh.exception.OtpNotFoundException;
 import com.zosh.model.Subscription;
 import com.zosh.repository.SubscriptionRepository;
+import com.zosh.request.ResetPasswordRequest;
 import com.zosh.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -128,58 +129,58 @@ public class AuthController {
 		}
 		return new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
 	}
-//    @PostMapping("/forgot-password")
-//    public ResponseEntity<String> forgotPassword(@RequestParam String email) {
-//        try {
-//            User user=userRepository.findByEmail(email);
-//            if(user==null){
-//                return ResponseEntity.status(400).body("provide valid email.");
-//            }
-//            emailService.sendOtpEmail(email);
-//            return ResponseEntity.ok("OTP sent to your email: " + email);
-//        } catch (Exception e) {
-//            return ResponseEntity.status(500).body("Failed to send OTP: " + e.getMessage());
-//        }
-//    }
+    @PostMapping("/forgot-password")
+    public ResponseEntity<String> forgotPassword(@RequestParam String email) {
+        try {
+            User user=userRepository.findByEmail(email);
+            if(user==null){
+                return ResponseEntity.status(400).body("provide valid email.");
+            }
+            emailService.sendOtpEmail(email);
+            return ResponseEntity.ok("OTP sent to your email: " + email);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Failed to send OTP: " + e.getMessage());
+        }
+    }
 //
 //    // Step 2: Verify OTP
-//    @PostMapping("/verify-otp")
-//    public ResponseEntity<String> verifyOtp(@RequestParam String email, @RequestParam String otp) {
+    @PostMapping("/verify-otp")
+    public ResponseEntity<String> verifyOtp(@RequestParam String email, @RequestParam String otp) {
+        try {
+            emailService.validateOtp(email, otp);
+            return ResponseEntity.ok("OTP verified successfully. You may now reset your password.");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+
+//    @PostMapping("/forgot-password")
+//    public ResponseEntity<?> forgotPassword(@RequestParam String email) {
 //        try {
-//            emailService.validateOtp(email, otp);
-//            return ResponseEntity.ok("OTP verified successfully. You may now reset your password.");
-//        } catch (Exception e) {
-//            return ResponseEntity.badRequest().body(e.getMessage());
+//            forgotPasswordService.sendOtpEmail(email);
+//            return ResponseEntity.ok("OTP sent to email: " + email);
+//        } catch (Exception ex) {
+//            return ResponseEntity
+//                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
+//                    .body("Failed to send OTP: " + ex.getMessage());
 //        }
 //    }
 
-
-    @PostMapping("/forgot-password")
-    public ResponseEntity<?> forgotPassword(@RequestParam String email) {
-        try {
-            forgotPasswordService.sendOtpEmail(email);
-            return ResponseEntity.ok("OTP sent to email: " + email);
-        } catch (Exception ex) {
-            return ResponseEntity
-                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Failed to send OTP: " + ex.getMessage());
-        }
-    }
-
-    @PostMapping("/verify-otp")
-    public ResponseEntity<?> verifyOtp(@RequestParam String email, @RequestParam String otp) {
-        try {
-            forgotPasswordService.validateOtp(email, otp);
-            return ResponseEntity.ok("OTP verified successfully. You may now reset your password.");
-        }  catch (Exception ex) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error: " + ex.getMessage());
-        }
-    }
+//    @PostMapping("/verify-otp")
+//    public ResponseEntity<?> verifyOtp(@RequestParam String email, @RequestParam String otp) {
+//        try {
+//            forgotPasswordService.validateOtp(email, otp);
+//            return ResponseEntity.ok("OTP verified successfully. You may now reset your password.");
+//        }  catch (Exception ex) {
+//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error: " + ex.getMessage());
+//        }
+//    }
 
     @PostMapping("/change-password")
-    public ResponseEntity<?> changePassword(@RequestParam String email, @RequestParam String newPassword) {
+    public ResponseEntity<?> changePassword(@RequestBody ResetPasswordRequest request) {
         try {
-            forgotPasswordService.changePassword(email, newPassword);
+            forgotPasswordService.changePassword(request.getEmail(), request.getPassword());
             return ResponseEntity.ok("Password changed successfully.");
         }  catch (Exception ex) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error: " + ex.getMessage());
@@ -190,7 +191,7 @@ public class AuthController {
 
     @PutMapping("/update")
     public ResponseEntity<?> updateUserHandler(
-            @RequestHeader("Authorization") String jwt,
+            @RequestHeader("Authorization") String jwt,//Long userId
             @RequestBody User updatedUser) {
         try {
             // ✅ Get logged-in user from JWT
@@ -222,7 +223,7 @@ public class AuthController {
                 existingUser.setRole(updatedUser.getRole());
             }
 
-            // ✅ Save updates
+            //Save updates
             User savedUser = userRepository.save(existingUser);
 
             return ResponseEntity.ok(savedUser);
