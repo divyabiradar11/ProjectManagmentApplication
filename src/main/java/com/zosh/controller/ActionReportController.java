@@ -1,6 +1,7 @@
 package com.zosh.controller;
 
 import com.zosh.exception.BadRequestException;
+import com.zosh.exception.ProjectException;
 import com.zosh.exception.ResourceNotFoundException;
 import com.zosh.exception.UserException;
 import com.zosh.model.ActionReport;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -60,8 +62,7 @@ public class ActionReportController {
                     .body(buildErrorResponse(HttpStatus.UNAUTHORIZED, ex.getMessage()));
         } catch (Exception ex) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR,
-                            "Unexpected error while submitting report: " + ex.getMessage()));
+                    .body(buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR,ex.getMessage()));
         }
     }
 
@@ -77,10 +78,28 @@ public class ActionReportController {
 
     @GetMapping("/userReportDetails")
     public ResponseEntity<ActionReportResponse> getReportByUserAndDate(
-            @RequestParam Long userId,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+    @RequestHeader("Authorization") String jwt) throws ProjectException, UserException {
+        User user=userService.findUserProfileByJwt(jwt);
 
-        ActionReportResponse response = reportService.getReportByUserAndDate(userId, date);
+        ActionReportResponse response = reportService.getReportByUserAndDate(user.getId(), date);
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/reportsByDate")
+    public ResponseEntity<?> getReportsByDate(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        try {
+            List<ActionReportResponse> reports = reportService.getReportByDate(date);
+            if (reports.isEmpty()) {
+                return ResponseEntity.status(404).body(Map.of("message", "No reports found for the given date"));
+            }
+            return ResponseEntity.ok(reports);
+        } catch (BadRequestException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body(Map.of("error", "Internal server error"));
+        }
+    }
+
 }

@@ -4,6 +4,7 @@
 //import java.util.List;
 //import java.util.Optional;
 //
+//import lombok.RequiredArgsConstructor;
 //import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.stereotype.Service;
 //
@@ -13,64 +14,31 @@
 //import com.zosh.repository.LabelRepository;
 //
 //@Service
+//@RequiredArgsConstructor
 //public class LabelServiceImpl implements LabelService {
 //
-//    @Autowired
-//    private LabelRepository labelRepository;
-//
-//    @Autowired
-//    private UserService userService;  // Assuming you have a UserService
-//
+//private final  LabelRepository labelRepository;
 //    @Override
-//    public Label getOrCreateLabel(String labelName) {
-//        return labelRepository.findByName(labelName)
-//                .orElseGet(() -> {
-//                    Label label = new Label();
-//                    label.setName(labelName);
-//                    label.setCreationDate(LocalDateTime.now());
-//                    label.setUsageCount(0);
-//                    label.setVisible(true);
-//                    // Set other default values or associations
-//                    return labelRepository.save(label);
-//                });
+//    public Label createLabel(Label label, User user) {
+//        return null;
+//
+//
+//
+//    // Check if label already exists for the project
+//    Optional<Label> existingLabelOpt = labelRepository.findByNameAndProjectId(label.getName(), label.getProjectId());
+//
+//    if(existingLabelOpt.isPresent())
+//
+//    {
+//        Label existingLabel = existingLabelOpt.get();
+//        if (existingLabel.isVisible()) {
+//            throw new RuntimeException("Label already exists for this project");
+//        } else {
+//            // If previously deleted, restore it
+//            existingLabel.setVisible(true);
+//            existingLabel.setAdded(false); // optional: reset added flag
+//            return labelRepository.save(existingLabel);
+//        }
 //    }
 //
-//    @Override
-//    public Optional<Label> getLabelById(Long labelId) {
-//        return labelRepository.findById(labelId);
-//    }
-//
-//    @Override
-//    public List<Label> getAllLabels() {
-//        return labelRepository.findAll();
-//    }
-//
-//    @Override
-//    public List<Label> getLabelsCreatedByUser(Long userId) {
-//        User user = userService.findUserById(userId);
-//        return labelRepository.findByCreator(user);
-//    }
-//
-//    @Override
-//    public void updateLabel(Long labelId, Label updatedLabel) {
-//        Label existingLabel = labelRepository.findById(labelId)
-//                .orElseThrow(() -> new LabelNotFoundException("Label not found with id: " + labelId));
-//
-//        // Update the fields as needed
-//        existingLabel.setName(updatedLabel.getName());
-//        existingLabel.setColor(updatedLabel.getColor());
-//        existingLabel.setDescription(updatedLabel.getDescription());
-//        existingLabel.setUsageCount(updatedLabel.getUsageCount());
-//        existingLabel.setVisible(updatedLabel.isVisible());
-//
-//        labelRepository.save(existingLabel);
-//    }
-//
-//    @Override
-//    public void deleteLabel(Long labelId) {
-//        labelRepository.deleteById(labelId);
-//    }
-//
-//
-//}
 //

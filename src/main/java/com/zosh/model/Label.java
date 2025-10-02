@@ -30,6 +30,8 @@ public class Label {
 
     private LocalDateTime creationDate;
 
+    private Long projectId;
+
     // Assuming you have a User entity for creator association
     @ManyToOne
     @JoinColumn(name = "creator_id")
@@ -39,7 +41,6 @@ public class Label {
 
     private boolean isVisible;
 
-    // Assuming bidirectional relationship is not required for now
-    // @ManyToMany(mappedBy = "labels")
-    // private Set<Issue> associatedIssues = new HashSet<>();
+    private boolean isAdded;
+
 }

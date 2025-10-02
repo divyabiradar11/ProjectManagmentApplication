@@ -1,6 +1,7 @@
 package com.zosh.service;
 
 import com.zosh.model.Poll;
+import com.zosh.model.User;
 import com.zosh.request.CreatePollRequest;
 import com.zosh.request.VoteRequestDTO;
 import com.zosh.response.PollResponseDTO;
@@ -14,5 +15,7 @@ public interface PollService {
 
     public List<PollResponseDTO> getAllActivePollsWithResults();
 
-    public String castVote(VoteRequestDTO request);
+    public String castVote(VoteRequestDTO request, User user);
+
+    public List<PollResponseDTO> getAllActivePollsWithResults(String key, Long userId);
 }

@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 public class ActionReportServiceImpl implements ActionReportService{
@@ -90,6 +91,30 @@ public class ActionReportServiceImpl implements ActionReportService{
                 report.getBlockers()
         );
     }
+
+    @Override
+    public List<ActionReportResponse> getReportByDate(LocalDate reportDate) {
+        if (reportDate == null) {
+            throw new BadRequestException("Report date cannot be null");
+        }
+
+        // ✅ Fetch all reports for the given date
+        List<ActionReport> reports = reportRepo.findByReportDate(reportDate);
+
+        // ✅ Map to DTOs
+        return reports.stream()
+                .map(report -> new ActionReportResponse(
+                        report.getId(),
+                        report.getUser().getId(),
+                        report.getUser().getFullName(),
+                        report.getReportDate(),
+                        report.getToDo(),
+                        report.getInProgress(),
+                        report.getBlockers()
+                ))
+                .toList();
+    }
+
 
 
 }

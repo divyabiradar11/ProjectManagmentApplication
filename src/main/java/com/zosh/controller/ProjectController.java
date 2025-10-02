@@ -1,7 +1,7 @@
 package com.zosh.controller;
 import java.util.List;
 
-import com.zosh.exception.MailsException;
+import com.zosh.exception.*;
 import com.zosh.model.Invitation;
 import com.zosh.request.ProjectInvitationRequest;
 import com.zosh.service.InvitationService;
@@ -20,9 +20,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.zosh.exception.ChatException;
-import com.zosh.exception.ProjectException;
-import com.zosh.exception.UserException;
 import com.zosh.model.Chat;
 import com.zosh.model.Project;
 import com.zosh.model.User;
@@ -171,7 +168,32 @@ return null;
         return new ResponseEntity<>(invitation,HttpStatus.ACCEPTED);
     }
 
-    
+
+//    @GetMapping("/accept_invitation")
+//    public ResponseEntity<?> acceptInvitation(
+//            @RequestParam String token,
+//            @RequestHeader("Authorization") String jwt) {
+//
+//        try {
+//            User user = userService.findUserProfileByJwt(jwt);
+//
+//            Invitation invitation = invitationService.acceptInvitation(token, user.getId());
+//
+//            // Add user if exists
+//            projectService.addUserToProject(invitation.getProjectId(), user.getId());
+//
+//            return new ResponseEntity<>(invitation, HttpStatus.ACCEPTED);
+//
+//        } catch (UserNotFoundException e) {
+//            // User doesn’t exist
+//            return ResponseEntity.status(HttpStatus.CONFLICT)
+//                    .body("User not registered. Please sign up first before accepting invitation.");
+//        } catch (Exception e) {
+//            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+//        }
+//    }
+
+
 }
 
 
