@@ -65,10 +65,10 @@ public class PollServiceImpl implements PollService {
         Project project = projectRepository.findById(req.getProjectId())
                 .orElseThrow(() -> new ResourceNotFoundException("Project not found"));
 
-        // ===== Check: Only Project Creator Can Create Poll =====
-        if (!project.getOwner().getId().equals(creator.getId())) {
-            throw new UnauthorizedException("Only the project creator can create polls");
-        }
+//        // ===== Check: Only Project Creator Can Create Poll =====
+//        if (!project.getOwner().getId().equals(creator.getId())) {
+//            throw new UnauthorizedException("Only the project creator can create polls");
+//        }
 
         // ===== Create Poll =====
         Poll poll = new Poll();
